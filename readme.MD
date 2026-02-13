@@ -1,12 +1,44 @@
-AWS EC2 Instance
-This module creates EC2 instance.
+# AWS EC2 Instance
 
-Inputs
-ami_id - (Optional) Defaults to ami-09c813fb71547fc4f
-instance_type - (Required) User must supply instance type either t3.micro or t3.small or t3.medium
-sg_ids - (Required) user must supply a list of security group IDS to attach Ec2 instance
-tags - (Optional) user can supply the tags attach to EC2 instance
-Outputs
-public_ip - Public IP of the instance created
-private_ip - Private IP of the instance created
-instance_id - Instance ID created
+This Terraform module creates an AWS EC2 instance with configurable
+AMI, instance type, security groups, and tags.
+
+## Resources Created
+- EC2 Instance
+
+## Inputs
+
+- **ami_id** (Optional)  
+  AMI ID to use for the EC2 instance.  
+  Defaults to: `ami-09c813fb71547fc4f`
+
+- **instance_type** (Required)  
+  EC2 instance type.  
+  Supported values:
+  - `t3.micro`
+  - `t3.small`
+  - `t3.medium`
+
+- **sg_ids** (Required)  
+  List of security group IDs to attach to the EC2 instance.
+
+- **tags** (Optional)  
+  Map of tags to associate with the EC2 instance.
+
+## Outputs
+
+- **public_ip**  
+  Public IP address of the EC2 instance.
+
+- **private_ip**  
+  Private IP address of the EC2 instance.
+
+- **instance_id**  
+  ID of the EC2 instance created.
+
+## Usage
+
+```bash
+terraform init
+terraform plan
+terraform apply
