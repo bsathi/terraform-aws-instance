@@ -11,3 +11,8 @@ output  "private_ip" {
 output "instance_id" {
   value = aws_instance.this.id
 }
+
+output "vpc_id" {
+		value       = data.aws_subnet.this.vpc_id
+		description = "VPC ID the instance's subnet belongs to"
+}
